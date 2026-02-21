@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Managers | FIRE Routing Engine{% endblock %}
+{% block page_title %}Managers{% endblock %}
+
+{% block content %}
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Skills</th>
+                <th>Office</th>
+                <th>Load</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in managers %}
+            <tr>
+                <td>{{ m.id }}</td>
+                <td>{{ m.name }}</td>
+                <td>{{ m.position }}</td>
+                <td>{{ m.skills | join(', ') }}</td>
+                <td>{{ m.office_id }}</td>
+                <td>{{ m.current_load }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty">No managers configured.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FIRE Routing Engine{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>Welcome</h3>
+        <p>FIRE Routing Engine manages ticket routing to support managers based on location, skills, and load.</p>
+    </div>
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <a href="/route-page" class="btn btn-primary">Route a Ticket</a>
+        <a href="/docs" class="btn btn-secondary" target="_blank">View API</a>
+    </div>
+    <div class="card">
+        <h3>Status</h3>
+        <p class="status-ok">● Service running</p>
+    </div>
+</div>
+{% endblock %}

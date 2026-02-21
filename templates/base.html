@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FIRE Routing Engine{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">FIRE</h2>
+                <span class="logo-sub">Routing Engine</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item {{ 'active' if active_page == 'dashboard' else '' }}">
+                    <span class="nav-icon">◉</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/route-page" class="nav-item {{ 'active' if active_page == 'route' else '' }}">
+                    <span class="nav-icon">→</span>
+                    <span>Route Ticket</span>
+                </a>
+                <a href="/managers" class="nav-item {{ 'active' if active_page == 'managers' else '' }}">
+                    <span class="nav-icon">◎</span>
+                    <span>Managers</span>
+                </a>
+                <a href="/docs" class="nav-item {{ 'active' if active_page == 'docs' else '' }}" target="_blank">
+                    <span class="nav-icon">⌘</span>
+                    <span>API Docs</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="main">
+            <header class="header">
+                <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+            </header>
+
+            <main class="content">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Route Ticket | FIRE Routing Engine{% endblock %}
+{% block page_title %}Route Ticket{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <form method="post" action="/route-form" class="form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="id">Ticket ID</label>
+                <input type="text" id="id" name="id" required value="{{ form_data.id | default('') }}">
+            </div>
+            <div class="form-group">
+                <label for="priority">Priority (1-10)</label>
+                <input type="number" id="priority" name="priority" min="1" max="10" required value="{{ form_data.priority | default('5') }}">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="segment">Segment</label>
+                <select id="segment" name="segment" required>
+                    <option value="Mass" {{ 'selected' if (form_data.segment | default('Mass')) == 'Mass' else '' }}>Mass</option>
+                    <option value="VIP" {{ 'selected' if form_data.segment == 'VIP' else '' }}>VIP</option>
+                    <option value="Priority" {{ 'selected' if form_data.segment == 'Priority' else '' }}>Priority</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="language">Language</label>
+                <select id="language" name="language" required>
+                    <option value="RU" {{ 'selected' if (form_data.language | default('RU')) == 'RU' else '' }}>RU</option>
+                    <option value="ENG" {{ 'selected' if form_data.language == 'ENG' else '' }}>ENG</option>
+                    <option value="KZ" {{ 'selected' if form_data.language == 'KZ' else '' }}>KZ</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="type">Type</label>
+            <input type="text" id="type" name="type" required value="{{ form_data.type | default('Жалоба') }}" placeholder="Жалоба, Смена данных, ...">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="latitude">Latitude (optional)</label>
+                <input type="text" id="latitude" name="latitude" value="{{ form_data.latitude | default('') }}" placeholder="e.g. 55.75">
+            </div>
+            <div class="form-group">
+                <label for="longitude">Longitude (optional)</label>
+                <input type="text" id="longitude" name="longitude" value="{{ form_data.longitude | default('') }}" placeholder="e.g. 37.62">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Route Ticket</button>
+    </form>
+
+    {% if result %}
+    <div class="result {{ 'success' if result.success else 'failure' }}">
+        <h3>Routing Result</h3>
+        <p><strong>Ticket:</strong> {{ result.ticket_id }}</p>
+        <p><strong>Success:</strong> {{ result.success }}</p>
+        {% if result.office %}
+        <p><strong>Office:</strong> {{ result.office.name }} ({{ result.office.id }})</p>
+        {% endif %}
+        {% if result.manager %}
+        <p><strong>Manager:</strong> {{ result.manager.name }} ({{ result.manager.id }})</p>
+        <p><strong>Position:</strong> {{ result.manager.position }}</p>
+        {% endif %}
+        {% if not result.success and not result.office %}
+        <p class="message">No office available (no coordinates or no offices).</p>
+        {% elif not result.success and not result.manager %}
+        <p class="message">No eligible managers found.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
